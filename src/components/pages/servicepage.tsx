@@ -600,21 +600,7 @@ export default function ServicesPage() {
         'Real-Time Data Systems',
       ],
     },
-    {
-      title: 'Cybersecurity Services',
-      icon: FaLock,
-      iconElement: createIconElement(FaLock),
-      description: 'Comprehensive security solutions to protect your digital assets and ensure compliance.',
-      services: [
-        'Website Security',
-        'Application Security',
-        'Security Audits',
-        'Vulnerability Testing',
-        'Authentication Systems',
-        'Secure Cloud Infrastructure',
-        'Data Protection',
-      ],
-    },
+   
     {
       title: 'Consulting & Strategy',
       icon: FaUserTie,

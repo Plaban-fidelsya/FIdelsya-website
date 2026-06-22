@@ -18,13 +18,14 @@ import TeamPage from "./components/aboutsections/teampage.tsx";
 import Client from "./components/pages/clientpage.tsx";
 import CaseStudies from "./components/portfoliosections/casestudies.tsx";
 import ProjectPage from "./components/portfoliosections/project.tsx";
+import ClientInquiryForm from "./components/layout/from.tsx";
 
 
 import { Toaster } from "./components/ui/Toaster";
 
 function App() {
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <div className="min-h-screen flex flex-col bg-white overflow-hidden">
         
         {/* Navbar */}
@@ -48,6 +49,7 @@ function App() {
             <Route path="/clients" element={<Client />} />
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/projects" element={<ProjectPage />} />
+              <Route path="/client-inquiry" element={<ClientInquiryForm />} />
           </Routes>
         </main>
 

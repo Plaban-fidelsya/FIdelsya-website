@@ -1,483 +1,489 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { 
-  FaLinkedin, 
-  FaTwitter, 
-  FaEnvelope, 
+import {
+  FaLinkedin,
+  FaTwitter,
+  FaEnvelope,
   FaQuoteLeft,
   FaGraduationCap,
   FaBriefcase,
   FaAward,
-  FaArrowRight,
   FaPhoneAlt,
-  FaUserTie,
-  FaLightbulb,
-  FaHandshake,
-  FaGlobe,
-  FaTrophy,
   FaStar,
-  FaCode,
-  FaRocket,
-  FaUsers
+  FaChevronRight,
 } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
-import { BsFillChatQuoteFill } from "react-icons/bs";
 
-// Leadership Team Data
+// ─── Leadership Data ──────────────────────────────────────────────────────────
 const leadershipTeam = [
   {
     id: 1,
-    name: "Rajesh Mehta",
-    designation: "Chief Executive Officer",
-    shortTitle: "CEO",
-    image: "https://randomuser.me/api/portraits/men/32.jpg",
-    email: "rajesh.mehta@fidelsya.com",
-    phone: "+91 98765 43210",
-    linkedin: "#",
-    twitter: "#",
-    quote: "Technology is not just about code; it's about solving real problems and creating lasting impact.",
-    about: "Rajesh Mehta is the visionary founder and CEO of Fidelsya Technologies. With over 18 years of experience in the IT industry, he has led multiple successful digital transformation initiatives for Fortune 500 companies.",
-    experience: [
-      "18+ years in IT leadership",
-      "Former VP of Engineering at TechMahindra",
-      "Led digital transformation for 20+ enterprises",
-      "MBA from Indian Institute of Management"
-    ],
-    achievements: [
-      "ET Entrepreneur of the Year 2022",
-      "Featured in Forbes India 'Top 100 Tech Leaders'",
-      "Patent holder for AI-driven process automation"
-    ],
-    education: "B.Tech - IIT Delhi | MBA - IIM Ahmedabad",
-    expertise: ["Digital Transformation", "AI Strategy", "Business Growth"],
-    color: "from-blue-500 to-cyan-400",
-    bgColor: "bg-blue-50"
-  },
-  {
-    id: 2,
-    name: "Priya Nair",
-    designation: "Chief Technology Officer",
-    shortTitle: "CTO",
-    image: "https://randomuser.me/api/portraits/women/68.jpg",
-    email: "priya.nair@fidelsya.com",
-    phone: "+91 98765 43211",
-    linkedin: "#",
-    twitter: "#",
-    quote: "Innovation happens at the intersection of deep technical expertise and genuine human understanding.",
-    about: "Priya Nair leads the technology strategy and engineering excellence at Fidelsya. She brings deep expertise in cloud architecture, AI/ML, and scalable distributed systems.",
-    experience: [
-      "15+ years in software architecture",
-      "Former Principal Architect at Amazon Web Services",
-      "Led teams of 100+ engineers",
-      "Expert in cloud-native and microservices"
-    ],
-    achievements: [
-      "AWS Hero Award 2021",
-      "Published author on 'Scalable Cloud Architecture'",
-      "Keynote speaker at TechCon 2023"
-    ],
-    education: "M.Tech - IIT Bombay | B.E. - NIT Trichy",
-    expertise: ["Cloud Architecture", "AI/ML", "System Design"],
-    color: "from-purple-500 to-pink-400",
-    bgColor: "bg-purple-50"
-  },
-  {
-    id: 3,
-    name: "Vikram Singh",
-    designation: "Chief Financial Officer",
-    shortTitle: "CFO",
-    image: "https://randomuser.me/api/portraits/men/45.jpg",
-    email: "vikram.singh@fidelsya.com",
-    phone: "+91 98765 43212",
-    linkedin: "#",
-    twitter: "#",
-    quote: "Sustainable growth is built on a foundation of financial discipline and strategic foresight.",
-    about: "Vikram Singh oversees the financial strategy and operations at Fidelsya. With a strong background in corporate finance and investment banking, he ensures sustainable growth.",
-    experience: [
-      "20+ years in finance & accounting",
-      "Former CFO at Infosys Consulting",
-      "Managed portfolios worth $500M+",
-      "Expert in M&A and investor relations"
-    ],
-    achievements: [
-      "CFO of the Year 2021",
-      "Certified Public Accountant (CPA)",
-      "Chartered Financial Analyst (CFA)"
-    ],
-    education: "CA - ICAI | MBA - Harvard Business School",
-    expertise: ["Financial Strategy", "M&A", "Risk Management"],
-    color: "from-emerald-500 to-teal-400",
-    bgColor: "bg-emerald-50"
-  },
-  {
-    id: 4,
-    name: "Anjali Sharma",
+    name: "Debendra Prasad Mohapatra",
     designation: "Managing Director",
     shortTitle: "MD",
-    image: "https://randomuser.me/api/portraits/women/89.jpg",
-    email: "anjali.sharma@fidelsya.com",
+    image: "./image/empimg/md.jpeg",
+    email: "debendra.mohapatra@fidelsya.com",
     phone: "+91 98765 43213",
     linkedin: "#",
     twitter: "#",
-    quote: "Great companies are built by great cultures. People are our most valuable asset.",
-    about: "Anjali Sharma drives business growth and strategic partnerships at Fidelsya. She is passionate about building strong client relationships and fostering a culture of innovation.",
+    quote:
+      "Great companies are built by great cultures. People are our most valuable asset.",
+    about:
+      "Debendra Prasad Mohapatra drives business growth and strategic partnerships at Fidelsya. He is passionate about building strong client relationships and fostering a culture of innovation.",
     experience: [
       "16+ years in business strategy",
       "Former Regional Director at Accenture",
       "Expanded operations across 5 countries",
-      "Expert in go-to-market strategy"
+      "Expert in go-to-market strategy",
     ],
     achievements: [
       "Business Today 'Top 40 Under 40'",
       "Women in Tech Leadership Award",
-      "Authored 'The Agile Organization'"
+      "Authored 'The Agile Organization'",
     ],
-    education: "B.Com - Delhi University | MBA - London Business School",
+    education: "B.Com — Delhi University · MBA — London Business School",
     expertise: ["Business Strategy", "Partnerships", "Market Expansion"],
-    color: "from-orange-500 to-rose-400",
-    bgColor: "bg-orange-50"
-  }
+    accent: "#2563EB",
+    accentLight: "#EFF6FF",
+  },
+  {
+    id: 2,
+    name: "Deepika Nayak",
+    designation: "Chief Technology Officer / Independent Director",
+    shortTitle: "CTO",
+    image: "https://randomuser.me/api/portraits/women/68.jpg",
+    email: "deepika.nayak@fidelsya.com",
+    phone: "+91 98765 43211",
+    linkedin: "#",
+    twitter: "#",
+    quote:
+      "Innovation happens at the intersection of deep technical expertise and genuine human understanding.",
+    about:
+      "Deepika Nayak leads the technology strategy and engineering excellence at Fidelsya. She brings deep expertise in cloud architecture, AI/ML, and scalable distributed systems.",
+    experience: [
+      "15+ years in software architecture",
+      "Former Principal Architect at Amazon Web Services",
+      "Led teams of 100+ engineers",
+      "Expert in cloud-native and microservices",
+    ],
+    achievements: [
+      "AWS Hero Award 2021",
+      "Published author on 'Scalable Cloud Architecture'",
+      "Keynote speaker at TechCon 2023",
+    ],
+    education: "M.Tech — IIT Bombay · B.E. — NIT Trichy",
+    expertise: ["Cloud Architecture", "AI/ML", "System Design"],
+    accent: "#7C3AED",
+    accentLight: "#F5F3FF",
+  },
+  {
+    id: 3,
+    name: "Nikhil Nayak",
+    designation: "Chief Innovation Officer",
+    shortTitle: "CIO",
+    image: "./image/empimg/cio.jpeg",
+    email: "nikhil.nayak@fidelsya.com",
+    phone: "+91 98765 43214",
+    linkedin: "#",
+    twitter: "#",
+    quote:
+      "Information is the new oil, and data strategy is the engine that powers modern enterprises.",
+    about:
+      "Nikhil Nayak serves as the Chief Innovation Officer at Fidelsya Technologies. With extensive experience in IT infrastructure, data governance, and enterprise systems, he drives the company's information strategy and digital backbone.",
+    experience: [
+      "17+ years in IT infrastructure",
+      "Former Director of IT at Microsoft India",
+      "Led global IT transformation for 50+ locations",
+      "Expert in enterprise architecture and cloud migration",
+    ],
+    achievements: [
+      "CIO 100 Award 2022",
+      "Featured in 'Top 50 CIOs in India' by CIO Magazine",
+      "Led successful SAP S/4HANA implementation",
+    ],
+    education: "B.Tech — IIT Madras · M.S. — Stanford University",
+    expertise: ["IT Infrastructure", "Data Strategy", "Enterprise Architecture"],
+    accent: "#0891B2",
+    accentLight: "#ECFEFF",
+  },
 ];
 
-// Modern Leader Card Component
-const LeaderCard = ({ leader, index, isActive, onSelect }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      onClick={onSelect}
-      className={`group cursor-pointer transition-all duration-500 rounded-2xl p-6 ${
-        isActive 
-          ? "bg-white shadow-2xl shadow-blue-100/50 ring-2 ring-blue-500 scale-[1.02]" 
-          : "bg-white hover:shadow-xl shadow-sm border border-gray-100 hover:border-blue-200"
+// ─── Sidebar Leader Row ───────────────────────────────────────────────────────
+const LeaderRow = ({ leader, index, isActive, onSelect }) => (
+  <motion.button
+    initial={{ opacity: 0, x: -20 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ delay: index * 0.08 }}
+    onClick={onSelect}
+    className="w-full text-left group"
+  >
+    <div
+      className={`flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 ${
+        isActive
+          ? "bg-white shadow-lg"
+          : "hover:bg-white/60"
       }`}
+      style={isActive ? { boxShadow: `0 4px 24px 0 ${leader.accent}22` } : {}}
     >
-      <div className="flex items-center gap-4">
-        <div className="relative flex-shrink-0">
-          <img 
-            src={leader.image} 
-            alt={leader.name}
-            className={`w-20 h-20 rounded-full object-cover transition-all duration-300 ${
-              isActive 
-                ? "ring-4 ring-blue-500 shadow-lg" 
-                : "ring-2 ring-gray-200 group-hover:ring-blue-300"
-            }`}
-          />
-          <div className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-green-400 border-2 border-white shadow-sm`}></div>
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className={`font-bold text-lg ${isActive ? "text-blue-600" : "text-gray-800"} mb-0.5`}>
-            {leader.name}
-          </h3>
-          <p className={`text-sm ${isActive ? "text-blue-500" : "text-gray-500"}`}>
-            {leader.shortTitle}
-          </p>
-          {isActive && (
-            <div className="flex gap-1 mt-2">
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-600 font-medium">
-                Active
-              </span>
-            </div>
-          )}
-        </div>
-        {isActive ? (
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center shadow-lg shadow-blue-200"
-          >
-            <FaArrowRight className="text-white text-xs" />
-          </motion.div>
-        ) : (
-          <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-blue-50 transition-colors">
-            <FaUserTie className="text-gray-400 group-hover:text-blue-500 text-sm" />
-          </div>
-        )}
+      {/* Avatar */}
+      <div className="relative flex-shrink-0">
+        <img
+          src={leader.image}
+          alt={leader.name}
+          className="w-14 h-14 rounded-xl object-cover transition-all duration-300"
+          style={
+            isActive
+              ? { outline: `2.5px solid ${leader.accent}`, outlineOffset: "2px" }
+              : {}
+          }
+        />
+        <span
+          className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-emerald-400"
+        />
       </div>
-    </motion.div>
-  );
-};
 
-// Main Leadership Page Component
+      {/* Text */}
+      <div className="flex-1 min-w-0">
+        <p
+          className="font-semibold text-sm truncate"
+          style={{ color: isActive ? leader.accent : "#1e293b" }}
+        >
+          {leader.name}
+        </p>
+        <p className="text-xs text-slate-400 truncate mt-0.5">{leader.designation}</p>
+      </div>
+
+      {/* Chevron */}
+      <FaChevronRight
+        className="flex-shrink-0 text-xs transition-all duration-300"
+        style={{
+          color: isActive ? leader.accent : "#cbd5e1",
+          transform: isActive ? "translateX(2px)" : "none",
+        }}
+      />
+    </div>
+
+    {/* Active accent bar */}
+    {isActive && (
+      <motion.div
+        layoutId="activeBar"
+        className="h-0.5 w-full rounded-full mt-0.5 mx-1"
+        style={{ background: leader.accent, width: "calc(100% - 8px)" }}
+      />
+    )}
+  </motion.button>
+);
+
+// ─── Section Label ────────────────────────────────────────────────────────────
+const SectionLabel = ({ icon: Icon, label, color }) => (
+  <div className="flex items-center gap-2.5 mb-4">
+    <span
+      className="w-7 h-7 rounded-lg flex items-center justify-center"
+      style={{ background: color + "18" }}
+    >
+      <Icon style={{ color }} className="text-xs" />
+    </span>
+    <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+      {label}
+    </span>
+  </div>
+);
+
+// ─── Main Page ────────────────────────────────────────────────────────────────
 export default function LeadershipPage() {
   const [activeLeader, setActiveLeader] = useState(leadershipTeam[0]);
-  const [isHovering, setIsHovering] = useState(false);
-  
   const headerRef = useRef(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
-  
-  const handleLeaderSelect = (leader) => {
-    setActiveLeader(leader);
-    window.scrollTo({ top: 450, behavior: "smooth" });
-  };
+  const headerInView = useInView(headerRef, { once: true, margin: "-80px" });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50/30 via-white to-purple-50/30">
-      {/* Hero Section */}
-      <section 
-        ref={headerRef}
-        className="relative pt-28 pb-20 overflow-hidden"
-      >
-        {/* Decorative Background Elements */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-100/30 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-50/20 rounded-full blur-3xl"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 max-w-7xl relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={headerInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-center"
-          >
-           
-            <motion.h1 
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <span className="text-gray-800">Meet the </span>
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Visionaries
-              </span>
-            </motion.h1>
-            
-            
-          </motion.div>
-        </div>
+    <div className="min-h-screen mt-14" style={{ background: "#F8FAFC", fontFamily: "'Inter', sans-serif" }}>
+
+      {/* ── Page Header ── */}
+      <section ref={headerRef} className="pt-20 pb-12 px-6 text-center relative overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, #94a3b820 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="absolute inset-0 pointer-events-none"
+          style={{ background: "linear-gradient(to bottom, transparent 60%, #F8FAFC)" }}
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10"
+        >
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-500 mb-4">
+            Executive Leadership
+          </p>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-4">
+            The People Behind <br />
+            <span style={{ color: "#2563EB" }}>Fidelsya's Vision</span>
+          </h1>
+          <p className="max-w-xl mx-auto text-slate-500 text-base">
+            Seasoned leaders who bring decades of expertise and a relentless
+            commitment to building technology that matters.
+          </p>
+        </motion.div>
       </section>
 
-      {/* Leadership Cards & Details Section */}
-      <section className="pb-20">
-        <div className="container mx-auto px-4 max-w-7xl">
-          {/* Leader Cards Grid */}
-          <div className="mb-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {leadershipTeam.map((leader, idx) => (
-                <LeaderCard
-                  key={leader.id}
-                  leader={leader}
-                  index={idx}
-                  isActive={activeLeader.id === leader.id}
-                  onSelect={() => handleLeaderSelect(leader)}
-                />
-              ))}
+      {/* ── Body: Sidebar + Detail ── */}
+      <section className="max-w-7xl mx-auto px-4 pb-24">
+        <div className="flex flex-col lg:flex-row gap-6">
+
+          {/* ── Left Sidebar ── */}
+          <div className="lg:w-72 flex-shrink-0">
+            <div
+              className="rounded-2xl p-3 sticky top-6"
+              style={{ background: "#F1F5F9" }}
+            >
+              <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-2 py-2 mb-1">
+                Select a Leader
+              </p>
+              <div className="flex flex-col gap-1">
+                {leadershipTeam.map((leader, idx) => (
+                  <LeaderRow
+                    key={leader.id}
+                    leader={leader}
+                    index={idx}
+                    isActive={activeLeader.id === leader.id}
+                    onSelect={() => setActiveLeader(leader)}
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Active Leader Detailed View - Modern Card Design */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeLeader.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.5 }}
-              className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100"
-            >
-              <div className="grid lg:grid-cols-12 gap-0">
-                {/* Left Side - Profile Section with Gradient Card */}
-                <div className={`lg:col-span-4 bg-gradient-to-br ${activeLeader.color} p-8 lg:p-10 flex flex-col relative overflow-hidden`}>
-                  {/* Decorative Pattern */}
-                  <div className="absolute inset-0 opacity-10">
-                    <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                      <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                        <circle cx="5" cy="5" r="1" fill="white" />
-                      </pattern>
-                      <rect width="100" height="100" fill="url(#grid)" />
-                    </svg>
-                  </div>
-                  
-                  <div className="relative z-10 flex-1 flex flex-col">
-                    {/* Profile Image */}
-                    <div className="flex justify-center mb-6">
-                      <div className="relative">
-                        <div className="absolute inset-0 rounded-full bg-white/20 blur-xl"></div>
-                        <motion.img
-                          initial={{ scale: 0.9, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ duration: 0.5 }}
-                          src={activeLeader.image}
-                          alt={activeLeader.name}
-                          className="w-40 h-40 rounded-full object-cover border-4 border-white/80 shadow-2xl relative z-10"
-                        />
-                        <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-green-400 border-3 border-white z-20"></div>
-                      </div>
+          {/* ── Right Detail Panel ── */}
+          <div className="flex-1 min-w-0">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeLeader.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-3xl overflow-hidden"
+                style={{ background: "#fff", boxShadow: "0 2px 40px 0 #0f172a10" }}
+              >
+
+                {/* ── Profile Hero Banner ── */}
+                <div
+                  className="relative px-8 pt-10 pb-8 overflow-hidden"
+                  style={{
+                    background: `linear-gradient(135deg, ${activeLeader.accent}F2 0%, ${activeLeader.accent}CC 100%)`,
+                  }}
+                >
+                  {/* Dot pattern overlay */}
+                  <div
+                    className="absolute inset-0 pointer-events-none opacity-10"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle, #ffffff 1px, transparent 1px)",
+                      backgroundSize: "20px 20px",
+                    }}
+                  />
+
+                  <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    {/* Avatar */}
+                    <div className="relative flex-shrink-0">
+                      <div
+                        className="absolute -inset-1 rounded-2xl opacity-30 blur-md"
+                        style={{ background: "#fff" }}
+                      />
+                      <motion.img
+                        key={activeLeader.image}
+                        initial={{ scale: 0.92, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.4 }}
+                        src={activeLeader.image}
+                        alt={activeLeader.name}
+                        className="relative z-10 w-28 h-28 rounded-2xl object-cover border-4 border-white/80 shadow-2xl"
+                      />
+                      <span className="absolute -bottom-1.5 -right-1.5 z-20 w-5 h-5 rounded-full bg-emerald-400 border-2 border-white shadow" />
                     </div>
-                    
-                    <div className="text-center text-white">
-                      <h2 className="text-2xl font-bold mb-1">
-                        {activeLeader.name}
-                      </h2>
-                      <p className="text-white/90 text-base font-medium mb-3">
-                        {activeLeader.designation}
-                      </p>
-                      
-                      {/* Expertise Tags */}
-                      <div className="flex flex-wrap gap-2 justify-center mb-4">
-                        {activeLeader.expertise.map((skill, idx) => (
-                          <span key={idx} className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-medium text-white">
-                            {skill}
+
+                    {/* Identity */}
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center gap-3 mb-2">
+                        <span
+                          className="text-[11px] font-extrabold tracking-widest px-3 py-1 rounded-full"
+                          style={{ background: "#ffffff30", color: "#fff" }}
+                        >
+                          {activeLeader.shortTitle}
+                        </span>
+                        {activeLeader.expertise.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[11px] font-medium px-3 py-1 rounded-full"
+                            style={{ background: "#ffffff22", color: "#fff" }}
+                          >
+                            {tag}
                           </span>
                         ))}
                       </div>
-                      
-                      {/* Contact */}
-                      <div className="space-y-2 text-sm text-white/80 mb-4">
-                        <div className="flex items-center justify-center gap-2">
-                          <HiOutlineMail className="text-white/60" />
-                          <a href={`mailto:${activeLeader.email}`} className="hover:text-white transition">
-                            {activeLeader.email}
-                          </a>
-                        </div>
-                        <div className="flex items-center justify-center gap-2">
-                          <FaPhoneAlt className="text-white/60" />
-                          <span>{activeLeader.phone}</span>
-                        </div>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-0.5">
+                        {activeLeader.name}
+                      </h2>
+                      <p className="text-white/80 text-sm font-medium mb-4">
+                        {activeLeader.designation}
+                      </p>
+
+                      {/* Contact row */}
+                      <div className="flex flex-wrap gap-4 text-white/75 text-xs">
+                        <a
+                          href={`mailto:${activeLeader.email}`}
+                          className="flex items-center gap-1.5 hover:text-white transition"
+                        >
+                          <HiOutlineMail className="text-base" />
+                          {activeLeader.email}
+                        </a>
+                        <span className="flex items-center gap-1.5">
+                          <FaPhoneAlt className="text-xs" />
+                          {activeLeader.phone}
+                        </span>
                       </div>
-                      
-                      {/* Social Links */}
-                      <div className="flex gap-3 justify-center">
-                        <a href={activeLeader.linkedin} className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-all hover:scale-110 backdrop-blur-sm">
-                          <FaLinkedin className="text-white text-lg" />
-                        </a>
-                        <a href={activeLeader.twitter} className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-all hover:scale-110 backdrop-blur-sm">
-                          <FaTwitter className="text-white text-lg" />
-                        </a>
-                        <a href={`mailto:${activeLeader.email}`} className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-all hover:scale-110 backdrop-blur-sm">
-                          <FaEnvelope className="text-white text-lg" />
-                        </a>
+
+                      {/* Social */}
+                      <div className="flex gap-2 mt-4">
+                        {[
+                          { href: activeLeader.linkedin, Icon: FaLinkedin, label: "LinkedIn" },
+                          { href: activeLeader.twitter, Icon: FaTwitter, label: "Twitter" },
+                          { href: `mailto:${activeLeader.email}`, Icon: FaEnvelope, label: "Email" },
+                        ].map(({ href, Icon, label }) => (
+                          <a
+                            key={label}
+                            href={href}
+                            title={label}
+                            className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:scale-110"
+                            style={{ background: "#ffffff22", backdropFilter: "blur(8px)" }}
+                          >
+                            <Icon className="text-white text-sm" />
+                          </a>
+                        ))}
                       </div>
                     </div>
-                    
-                    {/* Quote */}
-                    <div className="mt-auto pt-6">
-                      <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
-                        <FaQuoteLeft className="text-white/30 text-2xl mb-2" />
-                        <p className="text-white text-sm italic leading-relaxed">
-                          "{activeLeader.quote}"
-                        </p>
-                      </div>
+
+                    {/* Quote bubble — desktop */}
+                    <div
+                      className="hidden md:flex flex-col max-w-xs p-5 rounded-2xl gap-2"
+                      style={{ background: "#ffffff18", backdropFilter: "blur(12px)" }}
+                    >
+                      <FaQuoteLeft className="text-white/30 text-xl" />
+                      <p className="text-white text-sm italic leading-relaxed">
+                        "{activeLeader.quote}"
+                      </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Right Side - Content Section */}
-                <div className="lg:col-span-8 p-8 lg:p-10 bg-white">
-                  {/* About Section */}
+                {/* ── Content Body ── */}
+                <div className="p-8 grid md:grid-cols-2 gap-8">
+
+                  {/* Biography */}
                   <motion.div
-                    initial={{ x: 20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                    className="mb-8"
+                    className="md:col-span-2"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
                   >
-                    <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                      <span className="w-1 h-6 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></span>
-                      Biography
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed text-sm">
+                    <SectionLabel icon={FaUserIcon} label="Biography" color={activeLeader.accent} />
+                    <p className="text-slate-600 text-sm leading-relaxed">
                       {activeLeader.about}
                     </p>
                   </motion.div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* Experience Section */}
-                    <motion.div
-                      initial={{ x: 20, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: 0.3 }}
-                      className="mb-4"
-                    >
-                      <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
-                          <FaBriefcase className="text-blue-500 text-sm" />
-                        </div>
-                        Experience
-                      </h3>
-                      <div className="space-y-2.5">
-                        {activeLeader.experience.map((exp, idx) => (
-                          <div key={idx} className="flex items-start gap-3">
-                            <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 flex-shrink-0"></div>
-                            <span className="text-gray-600 text-sm">{exp}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.div>
-
-                    {/* Achievements Section */}
-                    <motion.div
-                      initial={{ x: 20, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: 0.4 }}
-                      className="mb-4"
-                    >
-                      <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-yellow-50 flex items-center justify-center">
-                          <FaAward className="text-yellow-500 text-sm" />
-                        </div>
-                        Achievements
-                      </h3>
-                      <div className="space-y-2.5">
-                        {activeLeader.achievements.map((ach, idx) => (
-                          <div key={idx} className="flex items-start gap-3">
-                            <FaStar className="text-yellow-400 text-xs mt-1 flex-shrink-0" />
-                            <span className="text-gray-600 text-sm">{ach}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.div>
-                  </div>
-
-                  {/* Education Section */}
+                  {/* Experience */}
                   <motion.div
-                    initial={{ x: 20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.5 }}
-                    className="mb-8"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
                   >
-                    <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center">
-                        <FaGraduationCap className="text-green-500 text-sm" />
-                      </div>
-                      Education
-                    </h3>
-                    <div className={`${activeLeader.bgColor} rounded-xl p-4 border border-${activeLeader.color.split(' ')[1].split('-')[1]}-100`}>
-                      <p className="text-gray-700 text-sm font-medium">
-                        {activeLeader.education}
-                      </p>
+                    <SectionLabel icon={FaBriefcase} label="Experience" color={activeLeader.accent} />
+                    <ul className="space-y-3">
+                      {activeLeader.experience.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <span
+                            className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                            style={{ background: activeLeader.accent }}
+                          />
+                          <span className="text-slate-600 text-sm">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+
+                  {/* Achievements */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.25 }}
+                  >
+                    <SectionLabel icon={FaAward} label="Achievements" color="#F59E0B" />
+                    <ul className="space-y-3">
+                      {activeLeader.achievements.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <FaStar className="mt-1 flex-shrink-0 text-yellow-400 text-xs" />
+                          <span className="text-slate-600 text-sm">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+
+                  {/* Education */}
+                  <motion.div
+                    className="md:col-span-2"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    <SectionLabel icon={FaGraduationCap} label="Education" color="#10B981" />
+                    <div
+                      className="inline-flex items-center gap-3 px-5 py-3 rounded-xl text-sm font-medium text-slate-700"
+                      style={{ background: activeLeader.accentLight }}
+                    >
+                      <FaGraduationCap style={{ color: activeLeader.accent }} />
+                      {activeLeader.education}
                     </div>
                   </motion.div>
 
-                  {/* CTA Button */}
+                  {/* Quote — mobile */}
                   <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.6 }}
-                    className="pt-6 border-t border-gray-100 flex gap-4"
+                    className="md:col-span-2 md:hidden"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.35 }}
                   >
-                    <button 
-                      className={`group px-6 py-3 bg-gradient-to-r ${activeLeader.color} text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl flex items-center gap-2`}
-                      onMouseEnter={() => setIsHovering(true)}
-                      onMouseLeave={() => setIsHovering(false)}
+                    <div
+                      className="p-5 rounded-2xl border"
+                      style={{
+                        background: activeLeader.accentLight,
+                        borderColor: activeLeader.accent + "30",
+                      }}
                     >
-                      Connect with {activeLeader.shortTitle}
-                      <FaArrowRight className={`transition-transform duration-300 ${isHovering ? "translate-x-1" : ""}`} />
-                    </button>
-                    <button className="px-6 py-3 bg-gray-50 text-gray-600 font-semibold rounded-xl hover:bg-gray-100 transition-all border border-gray-200">
-                      View Full Profile
-                    </button>
+                      <FaQuoteLeft style={{ color: activeLeader.accent }} className="text-xl mb-2 opacity-40" />
+                      <p className="text-slate-600 text-sm italic leading-relaxed">
+                        "{activeLeader.quote}"
+                      </p>
+                    </div>
                   </motion.div>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </section>
     </div>
   );
+}
+
+// Inline icon placeholder (no extra import needed)
+function FaUserIcon(props) {
+  return <FaBriefcase {...props} />;
 }

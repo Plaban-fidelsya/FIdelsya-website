@@ -276,15 +276,7 @@ function ClientCard({ client, index }) {
           transform: hovered ? "translateY(0)" : "translateY(8px)",
           transition: "all 0.25s ease",
         }}>
-          <span style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontSize: "12px", fontWeight: 500,
-            color: client.accent,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-          }}>
-            View Project →
-          </span>
+        
         </div>
       </div>
     </motion.div>

@@ -1,19 +1,44 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FaArrowRight, FaChartLine, FaUsers, FaRocket, FaClock,
-  FaCheckCircle, FaQuoteLeft, 
-  FaHeartbeat,  FaTruck, FaGlobe,
-  FaRobot, FaMicrochip, FaBrain, 
+  FaArrowRight, FaUsers, FaClock,
+  FaCheckCircle, FaQuoteLeft,
+  FaHeartbeat, FaTruck, FaGlobe,
+  FaMicrochip, FaBrain,
 } from 'react-icons/fa';
-import { MdSportsEsports, } from 'react-icons/md';
-import { BiPackage, BiTransfer, BiBot } from 'react-icons/bi';
-import { HiOutlineLightBulb } from 'react-icons/hi';
+import { MdSportsEsports } from 'react-icons/md';
+import { BiPackage, BiTransfer } from 'react-icons/bi';
+import { useNavigate } from "react-router-dom";
 import SectionTitle from '../../title/SectionTitle';
 import { Container } from '../ui/Container';
 
+interface CaseStat  { value: string; label: string }
+interface CaseResult { metric: string; label: string }
+interface CaseStudy {
+  id: number;
+  title: string;
+  subtitle: string;
+  client: string;
+  industry: string;
+  category: string;
+  icon: React.ElementType;
+  gradient: string;
+  badgeColor: string;
+  duration: string;
+  teamSize: string;
+  technologies: string[];
+  image: string;
+  challenge: string;
+  solution: string;
+  solutionPoints: string[];
+  results: CaseResult[];
+  testimonial: { quote: string; author: string; role: string };
+  stats: CaseStat[];
+}
+
 const CaseStudies = () => {
-  const [selectedCase, setSelectedCase] = useState(null);
+  const navigate = useNavigate();
+  const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
   const [activeFilter, setActiveFilter] = useState('all');
 
   // Updated Case Studies Data
@@ -410,7 +435,10 @@ const CaseStudies = () => {
                   Let's discuss how we can help transform your business with innovative solutions.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <button className="bg-white text-blue-600 px-8 py-3 rounded-xl font-semibold hover:shadow-xl transition-all hover:scale-105">
+                  <button
+                    onClick={() => navigate("/client-inquiry")}
+                    className="bg-white text-blue-600 px-8 py-3 rounded-xl font-semibold hover:shadow-xl transition-all hover:scale-105"
+                  >
                     Start Your Project
                   </button>
                   <button className="border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10 transition-all">

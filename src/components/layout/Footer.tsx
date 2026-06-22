@@ -69,8 +69,8 @@ const certs = [
 ];
 
 const hours = [
-  ["Mon – Fri",          "9:00 AM – 7:00 PM IST"],
-  ["Saturday",           "10:00 AM – 2:00 PM IST"],
+  ["Mon – Fri",          "9:30 AM – 6:00 PM IST"],
+  ["Saturday",           "10:00 AM – 4:00 PM IST"],
   ["Enterprise Support", "24 / 7"],
 ];
 
@@ -195,7 +195,7 @@ export default function Footer() {
           </div>
 
           <div style={{ display: "flex", gap: "12px", flexShrink: 0, flexWrap: "wrap" }}>
-            <a href="#contact" style={{
+            <a href="/client-inquiry" style={{
               fontFamily: "'DM Sans',sans-serif", fontSize: "12px", fontWeight: 700,
               letterSpacing: "0.08em", textTransform: "uppercase",
               background: T.blue, color: T.white,
@@ -209,7 +209,7 @@ export default function Footer() {
               Start a Project
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </a>
-            <a href="#about" style={{
+            <a href="/company-profile" style={{
               fontFamily: "'DM Sans',sans-serif", fontSize: "12px", fontWeight: 500,
               letterSpacing: "0.06em", textTransform: "uppercase",
               background: "transparent", color: "#B8CCE8",
